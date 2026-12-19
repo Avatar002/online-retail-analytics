@@ -1,0 +1,234 @@
+{
+  "dataset": {
+    "name": "Online Retail II",
+    "source": "UCI Machine Learning Repository",
+    "citation": "Chen, D. (2012). Online Retail II. DOI 10.24432/C5CG6D.",
+    "license": "CC BY 4.0",
+    "url": "https://archive.ics.uci.edu/dataset/502/online+retail+ii"
+  },
+  "schema": [
+    {
+      "column": "invoice",
+      "spark_type": "string",
+      "nullable": true
+    },
+    {
+      "column": "stock_code",
+      "spark_type": "string",
+      "nullable": true
+    },
+    {
+      "column": "description",
+      "spark_type": "string",
+      "nullable": true
+    },
+    {
+      "column": "quantity",
+      "spark_type": "int",
+      "nullable": true
+    },
+    {
+      "column": "invoice_ts",
+      "spark_type": "timestamp",
+      "nullable": true
+    },
+    {
+      "column": "price",
+      "spark_type": "double",
+      "nullable": true
+    },
+    {
+      "column": "customer_id",
+      "spark_type": "int",
+      "nullable": true
+    },
+    {
+      "column": "country",
+      "spark_type": "string",
+      "nullable": true
+    }
+  ],
+  "sheets": {
+    "Year 2009-2010": 525461,
+    "Year 2010-2011": 541910
+  },
+  "sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+  "raw_rows": 1067371,
+  "overlap_start": "2010-12-01 08:26:00",
+  "overlap_end": "2010-12-09 20:01:00",
+  "overlap_rows_removed": 22523,
+  "overlap_only_in_sheet1": 0,
+  "overlap_only_in_sheet2": 0,
+  "missing_after_merge": {
+    "invoice": 0,
+    "stock_code": 0,
+    "description": 4275,
+    "quantity": 0,
+    "invoice_ts": 0,
+    "price": 0,
+    "customer_id": 235287,
+    "country": 0
+  },
+  "exact_duplicates_removed": 11812,
+  "rows_after_dedup": 1033036,
+  "disposition": {
+    "non_merchandise": {
+      "rows": 4698,
+      "amount": 822506.24
+    },
+    "cancellation_or_return": {
+      "rows": 22497,
+      "amount": -1462050.61
+    },
+    "zero_or_nonpositive": {
+      "rows": 2626,
+      "amount": -158676.14
+    },
+    "sale": {
+      "rows": 1003214,
+      "amount": 19642692.15
+    },
+    "accounting_adjustment": {
+      "rows": 1,
+      "amount": 11062.06
+    }
+  },
+  "first_date": "2009-12-01",
+  "last_date": "2011-12-09",
+  "revenue": 19642692.15,
+  "orders": 39516,
+  "units": 11187774,
+  "customers": 5852,
+  "merchandise_return_value": 716425.97,
+  "identified_revenue_share": 0.869,
+  "multi_date_country_invoices": 0,
+  "test_cutoff": "2011-10-11",
+  "window_end": "2011-12-09",
+  "eligible": 5498,
+  "repurchasers": 2020,
+  "repurchase_rate": 0.3674,
+  "model": {
+    "chosen": "random_forest",
+    "validation": {
+      "logistic_regression": {
+        "roc_auc": 0.8136,
+        "pr_auc": 0.6786,
+        "precision_top20": 0.6961,
+        "recall_top20": 0.4748,
+        "accuracy": 0.7868,
+        "precision": 0.688,
+        "recall": 0.498,
+        "f1": 0.5778,
+        "confusion_matrix": [
+          [
+            3303,
+            341
+          ],
+          [
+            758,
+            752
+          ]
+        ],
+        "brier": 0.15
+      },
+      "random_forest": {
+        "roc_auc": 0.8147,
+        "pr_auc": 0.6803,
+        "precision_top20": 0.6961,
+        "recall_top20": 0.4748,
+        "accuracy": 0.7827,
+        "precision": 0.7152,
+        "recall": 0.4291,
+        "f1": 0.5364,
+        "confusion_matrix": [
+          [
+            3386,
+            258
+          ],
+          [
+            862,
+            648
+          ]
+        ],
+        "brier": 0.1506
+      },
+      "recency_baseline": {
+        "roc_auc": 0.772885210924608,
+        "pr_auc": 0.5465175998998899,
+        "precision_top20": 0.5932038834951456,
+        "recall_top20": 0.40463576158940395
+      }
+    },
+    "test": {
+      "logistic_regression": {
+        "roc_auc": 0.7907,
+        "pr_auc": 0.7145,
+        "precision_top20": 0.7652,
+        "recall_top20": 0.4163,
+        "accuracy": 0.7414,
+        "precision": 0.7419,
+        "recall": 0.454,
+        "f1": 0.5633,
+        "confusion_matrix": [
+          [
+            3159,
+            319
+          ],
+          [
+            1103,
+            917
+          ]
+        ],
+        "brier": 0.1769
+      },
+      "random_forest": {
+        "roc_auc": 0.7893,
+        "pr_auc": 0.7178,
+        "precision_top20": 0.7753,
+        "recall_top20": 0.4218,
+        "accuracy": 0.7448,
+        "precision": 0.7728,
+        "recall": 0.4327,
+        "f1": 0.5547,
+        "confusion_matrix": [
+          [
+            3221,
+            257
+          ],
+          [
+            1146,
+            874
+          ]
+        ],
+        "brier": 0.1774
+      },
+      "recency_baseline": {
+        "roc_auc": 0.7479697703812935,
+        "pr_auc": 0.574004246205607,
+        "precision_top20": 0.6160145586897179,
+        "recall_top20": 0.33514851485148517
+      }
+    },
+    "train_rows": 13339,
+    "valid_rows": 5154,
+    "test_rows": 5498,
+    "decision_threshold": 0.5,
+    "class_distribution": {
+      "train": {
+        "negative": 8936,
+        "positive": 4403,
+        "positive_rate": 0.3301
+      },
+      "validation": {
+        "negative": 3644,
+        "positive": 1510,
+        "positive_rate": 0.293
+      },
+      "test": {
+        "negative": 3478,
+        "positive": 2020,
+        "positive_rate": 0.3674
+      }
+    }
+  }
+}
